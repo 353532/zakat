@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ZAKAT BUSINESS LAB 3D</title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;700&family=Scheherazade+New:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b3b34;--bg2:#0e4d44;--card:#fffdf6;--ink:#10302b;--gold:#d4a62a;--teal:#14877c;--blue:#1f3f8f;--ok:#12805c;--bad:#b3362f;--mut:#5b716c;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root{--card:#14302c;--ink:#f1efe4;--mut:#a6bdb8}}
+*{box-sizing:inherit}html,body{margin:0}
+body{font-family:Sarabun,system-ui,sans-serif;color:var(--ink);background:var(--bg);min-height:100vh;
+background-image:linear-gradient(45deg,var(--bg2) 25%,transparent 25%,transparent 75%,var(--bg2) 75%),linear-gradient(45deg,var(--bg2) 25%,transparent 25%,transparent 75%,var(--bg2) 75%);background-size:48px 48px;background-position:0 0,24px 24px}
+.ar{font-family:"Scheherazade New",serif;direction:rtl;unicode-bidi:isolate;font-size:1.35em}
+.wrap{max-width:760px;margin:0 auto;padding:14px}
+.top{display:flex;gap:10px;align-items:center;color:#fff;margin-bottom:10px;flex-wrap:wrap}
+.bar{flex:1;min-width:120px;height:12px;background:#ffffff33;border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--gold);transition:width .5s}
+.card{background:var(--card);border-radius:18px;padding:18px;border:3px solid var(--gold);box-shadow:0 14px 0 -6px #0006}
+h1{margin:0 0 4px;font-size:2rem;letter-spacing:.02em}h2{margin:0 0 6px}
+.mut{color:var(--mut);font-size:.92rem}
+button,select,input{font:inherit}
+.btn{background:var(--teal);color:#fff;border:0;border-radius:12px;padding:12px 18px;font-weight:700;cursor:pointer;min-height:48px;margin:4px 4px 4px 0}
+.btn.gold{background:var(--gold);color:#2a2000}.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--teal)}
+.btn:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px;border:2px solid #14877c44;border-radius:12px;margin:8px 0}
+.row>.t{flex:1;min-width:150px}
+.opt{border:2px solid var(--teal);background:transparent;color:var(--ink);border-radius:10px;padding:10px 12px;cursor:pointer;min-height:44px}
+.opt.on{background:var(--teal);color:#fff}
+.fb{margin-top:6px;font-size:.92rem}.ok{color:var(--ok)}.bad{color:var(--bad)}
+.stage{perspective:700px;display:flex;gap:10px;justify-content:center;margin:10px 0;flex-wrap:wrap}
+.stall{width:96px;height:70px;border-radius:10px;background:linear-gradient(var(--gold) 0 30%,var(--teal) 30%);transform:rotateX(18deg);box-shadow:0 10px 0 -2px #0005;color:#fff;font-size:.8rem;display:grid;place-items:end center;padding:6px;border:0;cursor:pointer;transition:transform .2s}
+.stall.on{transform:rotateX(0) translateY(-6px);outline:3px solid var(--blue)}
+.note{background:#d4a62a22;border-left:5px solid var(--gold);padding:8px 10px;border-radius:6px;font-size:.88rem;margin:8px 0}
+.big{font-size:2.4rem;font-weight:700}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body><div class="wrap" id="app"></div>
+<script>
+const M=["นักสืบสินค้าค้าขาย","ปลดล็อกเงื่อนไขซะกาต","ตัดสินใจเป็นเจ้าของร้าน","ห้องตรวจสอบซะกาต","ZAKAT MASTER CHALLENGE"];
+let S={name:"",scores:[null,null,null,null,null],nisab:"",shop:"เสื้อผ้า"};
+try{const x=localStorage.getItem("zbl");if(x)S=Object.assign(S,JSON.parse(x))}catch(e){}
+const save=()=>{try{localStorage.setItem("zbl",JSON.stringify(S))}catch(e){}};
+const $=id=>document.getElementById(id);
+const total=()=>S.scores.reduce((a,b)=>a+(b||0),0);
+let scr="home",cur=0,tmp={};
+function shell(body){
+ const done=S.scores.filter(x=>x!==null).length;
+ $("app").innerHTML=`<div class="top"><b>ZAKAT BUSINESS LAB 3D</b><div class="bar" aria-label="ความก้าวหน้า"><i style="width:${done*20}%"></i></div><span>⭐ ${done}/5 · ${total()}/100</span></div><div class="card">${body}</div>`}
+function go(s,m){scr=s;cur=m??cur;tmp={};render()}
+function render(){({home,tut,lesson,mission,result}[scr])()}
+function home(){
+ shell(`<h1>ZAKAT BUSINESS LAB 3D</h1><div class="ar">مختبر زكاة عروض التجارة</div>
+ <p>เรียนรู้เรื่องซะกาตสินค้าค้าขาย ผ่านการทดลองบริหารร้านค้าในโลกเสมือนจริง</p>
+ <div class="stage" aria-hidden="true"><div class="stall">เสื้อผ้า</div><div class="stall">เครื่องเขียน</div><div class="stall">อุปโภค</div><div class="stall">ทั่วไป</div></div>
+ <label>ชื่อ / รหัสนักเรียน <input id="nm" value="${S.name}" style="padding:10px;border-radius:8px;border:2px solid var(--teal);width:100%;max-width:260px"></label><br>
+ <button class="btn gold" onclick="S.name=$('nm').value;save();go('mission',firstOpen())">เริ่มการทดลอง</button>
+ <button class="btn ghost" onclick="go('tut')">คู่มือการใช้งาน</button>
+ <button class="btn ghost" onclick="go('lesson')">เนื้อหาบทเรียน</button>
+ <button class="btn ghost" onclick="go('result')">ผลการเรียนรู้</button>
+ <div class="note">โหมดทดลองเล่น: ข้อมูลเก็บในเบราว์เซอร์นี้ อาจไม่ถูกบันทึกถาวร · จำนวนเงินทุกจำนวนเป็นข้อมูลสมมติเพื่อการศึกษา</div>`)}
+const firstOpen=()=>{const i=S.scores.findIndex(x=>x===null);return i<0?0:i};
+function tut(){shell(`<h2>คู่มือการใช้งาน</h2><ol><li>ทำภารกิจทีละด่าน แต่ละด่านมี 20 คะแนน</li><li>แตะตัวเลือก แล้วกด “ส่งคำตอบ”</li><li>ระบบแสดงผลและเหตุผลทันที กด “ไปด่านถัดไป”</li><li>ด่านที่ 4 ครูต้องตั้งค่านิศอบก่อน ระบบจึงจะประเมินให้</li></ol><button class="btn" onclick="go('home')">กลับหน้าแรก</button>`)}
+function lesson(){shell(`<h2>เนื้อหาบทเรียน</h2>
+<p class="mut">ตัวบทหลัก</p><div class="ar">عروض التجارة<br>وشرائط وجوب الزكاة فيها خمس : الإسلام ، والحرية والملك التام والنصاب والحول</div>
+<ol><li><span class="ar">الإسلام</span> การเป็นมุสลิม</li><li><span class="ar">الحرية</span> ความเป็นอิสระ</li><li><span class="ar">الملك التام</span> การมีกรรมสิทธิ์สมบูรณ์</li><li><span class="ar">النصاب</span> การมีทรัพย์สินครบเกณฑ์นิศอบ</li><li><span class="ar">الحول</span> การครบกำหนดรอบปี</li></ol>
+<p class="mut">คำอธิบายประกอบ</p><ul><li><span class="ar">المعاوضة</span> ได้มาผ่านการแลกเปลี่ยนหรือธุรกรรม</li><li><span class="ar">نية التجارة</span> เจตนาทำการค้าในขณะได้กรรมสิทธิ์</li><li><span class="ar">نية القنية</span> เจตนาเก็บไว้ใช้ส่วนตัว</li></ul>
+<button class="btn" onclick="go('home')">กลับหน้าแรก</button>`)}
+
+/* ---------- missions ---------- */
+function head(i,goal,how){return `<h2>ภารกิจ ${i+1}: ${M[i]}</h2><p><b>จุดประสงค์:</b> ${goal}</p><p class="mut">${how}</p>`}
+function mission(){[m1,m2,m3,m4,m5][cur]()}
+function finish(i,pts,extra){
+ if(S.scores[i]===null)S.scores[i]=pts;save();
+ const nxt=i<4?`<button class="btn gold" onclick="go('mission',${i+1})">ไปด่านถัดไป</button>`:`<button class="btn gold" onclick="go('result')">ดูผลสรุป</button>`;
+ return `<div class="note"><b>ผลประเมิน: ${pts}/20 คะแนน</b></div>${extra||""}${nxt}`}
+
+const I1=[["ซื้อเสื้อผ้ามาเพื่อขายต่อ",1],["ซื้อรองเท้ามาเพื่อใช้ส่วนตัว",0],["ซื้อหนังสือจำนวนมากเพื่อจำหน่าย",1],["ซื้อโทรศัพท์ไว้ใช้งาน",0],["ซื้อกระเป๋าเพื่อนำไปจำหน่ายในร้าน",1]];
+function m1(){
+ const a=tmp.a||{},sub=tmp.sub;
+ shell(head(0,"แยกสินค้าเพื่อการค้า ออกจากทรัพย์สินเพื่อใช้ส่วนตัว","เลือกกล่องให้สินค้าแต่ละชิ้น (นึกถึงเจตนาตอนได้มา: نية التجارة หรือ نية القنية)")+
+ I1.map((x,i)=>{const r=sub?(a[i]===x[1]):null;return `<div class="row"><span class="t">${x[0]}</span>
+ <button class="opt ${a[i]===1?'on':''}" ${sub?'disabled':''} onclick="tmp.a={...tmp.a,${i}:1};m1()">📦 สินค้าเพื่อการค้า</button>
+ <button class="opt ${a[i]===0?'on':''}" ${sub?'disabled':''} onclick="tmp.a={...tmp.a,${i}:0};m1()">🏠 ใช้ส่วนตัว</button>
+ ${sub?`<div class="fb ${r?'ok':'bad'}" style="width:100%">${r?'ถูกต้อง':'ยังไม่ถูก'} — ${x[1]?'มีเจตนาเพื่อการค้า (نية التجارة)':'เก็บไว้ใช้เอง (نية القنية)'}</div>`:''}</div>`}).join("")+
+ (sub?finish(0,I1.reduce((s,x,i)=>s+(a[i]===x[1]?4:0),0)):`<button class="btn" onclick="if(Object.keys(tmp.a||{}).length<5)return alert('กรุณาตอบให้ครบทั้ง 5 ข้อ');tmp.sub=1;m1()">ส่งคำตอบ</button>`))}
+
+const T2=[["الإسلام","การเป็นมุสลิม"],["الحرية","ความเป็นอิสระ"],["الملك التام","การมีกรรมสิทธิ์สมบูรณ์"],["النصاب","การมีทรัพย์สินครบเกณฑ์นิศอบ"],["الحول","การครบกำหนดรอบปี"]];
+function m2(){
+ const a=tmp.a||{},sub=tmp.sub;const ms=["การครบกำหนดรอบปี","การมีกรรมสิทธิ์สมบูรณ์","การเป็นมุสลิม","การมีทรัพย์สินครบเกณฑ์นิศอบ","ความเป็นอิสระ"];
+ const ok=T2.map((t,i)=>a[i]===t[1]);const all=ok.every(Boolean);
+ shell(head(1,"จับคู่คำอาหรับ 5 คำกับความหมาย","เลือกความหมายให้ตรงกับแต่ละการ์ด ต้องถูกครบ 5 ข้อจึงไปต่อได้")+
+ T2.map((t,i)=>`<div class="row"><span class="t ar">🔒 ${t[0]}</span><select id="s${i}" aria-label="ความหมาย ${t[0]}" ${all&&sub?'disabled':''}><option value="">เลือก…</option>${ms.map(m=>`<option ${a[i]===m?'selected':''}>${m}</option>`).join("")}</select>${sub?`<span class="${ok[i]?'ok':'bad'}">${ok[i]?'🔓 ปลดล็อก':'ลองใหม่'}</span>`:''}</div>`).join("")+
+ (all&&sub?finish(1,tmp.first,""):`<button class="btn" onclick="tmp.a={};T2.forEach((t,i)=>tmp.a[i]=$('s'+i).value);if(tmp.first===undefined)tmp.first=T2.reduce((s,t,i)=>s+(tmp.a[i]===t[1]?4:0),0);tmp.sub=1;m2()">ส่งคำตอบ</button>`))}
+
+const Q3=[["จุดประสงค์ในการซื้อเสื้อผ้าของอาหมัดคือข้อใด","ขายต่อในร้านค้า","เก็บไว้ใส่เอง",0,"ซื้อเพื่อขายในร้าน = نية التجارة"],
+["การได้มาซึ่งกรรมสิทธิ์ในสถานการณ์นี้เป็นแบบใด","ซื้อ (ธุรกรรมแลกเปลี่ยน المعاوضة)","ไม่ใช่การแลกเปลี่ยน",0,"การซื้อด้วยเงินเป็นธุรกรรมแลกเปลี่ยน"],
+["ต่อมาอาหมัดเปลี่ยนใจ เก็บเสื้อผ้าชุดนี้ไว้ใส่เอง สินค้าชุดนี้เป็นอย่างไร","ไม่ถือเป็นสินค้าค้าขายอีก (เจตนาเป็น نية القنية)","ยังเป็นสินค้าค้าขายเหมือนเดิม",0,"เฉลยตั้งต้น — ครูควรตรวจกับตำราที่ใช้สอนก่อนนำไปใช้จริง"]];
+function m3(){
+ const a=tmp.a||{},sub=tmp.sub;
+ shell(head(2,"วิเคราะห์เจตนาและการได้มาซึ่งทรัพย์สิน","สถานการณ์: “อาหมัดซื้อเสื้อผ้าจำนวนหนึ่งมาเพื่อขายในร้านค้า” (เหตุการณ์สมมติ)")+
+ Q3.map((q,i)=>`<p><b>${i+1}. ${q[0]}</b></p>`+[1,2].map(k=>`<button class="opt ${a[i]===k-1?'on':''}" ${sub?'disabled':''} onclick="tmp.a={...tmp.a,${i}:${k-1}};m3()">${q[k]}</button> `).join("")+(sub?`<div class="fb ${a[i]===q[3]?'ok':'bad'}">${a[i]===q[3]?'ถูกต้อง':'ยังไม่ถูก'} — ${q[4]}</div>`:"")).join("")+
+ (sub?finish(2,Math.round(Q3.reduce((s,q,i)=>s+(a[i]===q[3]?1:0),0)*20/3)):`<br><button class="btn" onclick="if(Object.keys(tmp.a||{}).length<3)return alert('กรุณาตอบให้ครบทั้ง 3 ข้อ');tmp.sub=1;m3()">ส่งคำตอบ</button>`))}
+
+function calc(c){ // returns status key per case; teacher nisab drives case B
+ if(c==="A")return["bad","ไม่ผ่านเงื่อนไข","ยังไม่ครบกำหนดรอบปี (الحول)"];
+ if(c==="C")return["bad","ไม่ผ่านเงื่อนไข","เป็นของใช้ส่วนตัว ไม่ใช่عروض التجارة"];
+ if(c==="D")return["bad","ไม่ผ่านเงื่อนไข","เปลี่ยนเจตนาเป็น نية القنية (เฉลยตั้งต้น ครูตรวจก่อนใช้)"];
+ const n=parseFloat(S.nisab);if(!(n>0))return["unk","ข้อมูลไม่เพียงพอ","ครูยังไม่ได้ตั้งค่านิศอบจำลอง จึงยังตัดสินไม่ได้"];
+ return 50000>=n?["ok","ผ่านเงื่อนไขตามค่าจำลอง","มูลค่าสมมติ 50,000 ≥ นิศอบที่ครูตั้ง และครบรอบปี — ผลนี้ใช้ได้เฉพาะสถานการณ์จำลอง"]:["bad","ไม่ผ่านเงื่อนไข","มูลค่าสมมติ 50,000 ต่ำกว่านิศอบที่ครูตั้ง"]}
+const C4={A:"กรณี A: มีสินค้าเพื่อขาย (มูลค่าสมมติ 10,000) แต่ยังไม่ครบรอบปี",B:"กรณี B: มีสินค้าเพื่อขาย (มูลค่าสมมติ 50,000) และครบรอบปี",C:"กรณี C: มีสินค้า แต่เป็นของใช้ส่วนตัว",D:"กรณี D: เจ้าของร้านเปลี่ยนเจตนาจากค้าขายเป็นเก็บไว้ใช้เอง"};
+function m4(){
+ const a=tmp.a||{},sub=tmp.sub,st={ok:"ผ่านเงื่อนไขตามค่าจำลอง",bad:"ไม่ผ่านเงื่อนไข",unk:"ข้อมูลไม่เพียงพอ"};
+ shell(head(3,"ตรวจเงื่อนไขทีละกรณี ก่อนเปิดเฉลย","🧮 โต๊ะตรวจสอบ: เครื่องคิดเลข สมุดบัญชี ปฏิทินรอบปี — เลือกผลของแต่ละกรณี")+
+ `<div class="note"><b>ครูตั้งค่า:</b> นิศอบจำลอง (หน่วยเงินสมมติ) <input id="nis" type="number" min="0" value="${S.nisab}" style="padding:6px;width:120px"> <button class="opt" onclick="S.nisab=$('nis').value;save();m4()">บันทึก</button><br>ยังไม่ตั้งค่า = กรณี B จะเป็น “ข้อมูลไม่เพียงพอ” ระบบไม่กำหนดนิศอบให้เอง</div>`+
+ Object.keys(C4).map(c=>{const r=calc(c);return `<p><b>${C4[c]}</b></p>`+Object.entries(st).map(([k,v])=>`<button class="opt ${a[c]===k?'on':''}" ${sub?'disabled':''} onclick="tmp.a={...tmp.a,${c}:'${k}'};m4()">${v}</button> `).join("")+(sub?`<div class="fb ${a[c]===r[0]?'ok':'bad'}">${a[c]===r[0]?'ถูกต้อง':'เฉลย: '+r[1]} — ${r[2]}</div>`:"")}).join("")+
+ (sub?finish(3,Object.keys(C4).reduce((s,c)=>s+(a[c]===calc(c)[0]?5:0),0),`<div class="fb mut">คะแนนนี้อิงค่าที่ครูตั้งตอนส่งคำตอบ</div>`):`<br><button class="btn" onclick="if(Object.keys(tmp.a||{}).length<4)return alert('กรุณาตอบให้ครบทั้ง 4 กรณี');tmp.sub=1;m4()">ส่งคำตอบ</button>`))}
+
+const Q5=[["عروض التجارة หมายถึงทรัพย์สินแบบใด",["ทรัพย์สินที่มีไว้เพื่อการค้า","ของใช้ส่วนตัว","ของที่ได้รับเป็นของขวัญเท่านั้น","ที่อยู่อาศัย"],0],
+["เงื่อนไขการจ่ายซะกาตสินค้าค้าขายในตัวบทมีกี่ประการ",["3","4","5","6"],2],
+["ข้อใดเป็นหนึ่งในเงื่อนไขทั้ง 5",["الحول","การมีที่ดิน","การมีบุตร","การมีร้านใหญ่"],0],
+["الملك التام หมายถึง",["การเป็นมุสลิม","การมีกรรมสิทธิ์สมบูรณ์","การครบรอบปี","ความเป็นอิสระ"],1],
+["الحول หมายถึง",["ครบเกณฑ์นิศอบ","ความเป็นอิสระ","การครบกำหนดรอบปี","การเป็นมุสลิม"],2],
+["نية القنية หมายถึง",["เจตนาค้าขาย","เจตนาเก็บไว้ใช้ส่วนตัว","เจตนาแลกเปลี่ยน","เจตนาให้เช่า"],1],
+["المعاوضة หมายถึง",["ได้มาโดยการแลกเปลี่ยนหรือธุรกรรม","การครบรอบปี","การเป็นอิสระ","การนับนิศอบ"],0],
+["รองเท้าที่ซื้อมาไว้ใส่เอง จัดเป็นอะไร",["สินค้าเพื่อการค้า","ทรัพย์สินเพื่อใช้ส่วนตัว","ทุนหมุนเวียน","สินค้าคงคลัง"],1],
+["النصاب หมายถึง",["การครบรอบปี","การมีทรัพย์สินครบเกณฑ์นิศอบ","กรรมสิทธิ์สมบูรณ์","การเป็นมุสลิม"],1],
+["الحرية หมายถึง",["ความเป็นอิสระ","การเป็นมุสลิม","การครบรอบปี","เจตนาค้าขาย"],0]];
+let timer=null;
+function m5(){
+ clearInterval(timer);
+ if(tmp.q===undefined){tmp={q:0,pts:0,log:[]}}
+ if(tmp.q>=10){return shell(head(4,"ทดสอบความเข้าใจ 10 ข้อ","")+finish(4,tmp.pts*2)+`<button class="btn ghost" onclick="tmp={};m5()">เล่นซ้ำเพื่อทบทวน (ไม่เปลี่ยนคะแนนเดิม)</button>`)}
+ const q=Q5[tmp.q];tmp.t=20;
+ shell(head(4,"ตอบให้ถูก ข้อละ 2 คะแนน","")+`<p>ข้อ ${tmp.q+1}/10 · คะแนนสะสม ${tmp.pts*2} · ⏱ <b id="tm">20</b> วินาที</p><p><b>${q[0]}</b></p><div id="ch">`+q[1].map((c,i)=>`<button class="opt" style="display:block;width:100%;margin:6px 0;text-align:left" onclick="ans(${i})">${c}</button>`).join("")+`</div><div id="fbk"></div>`);
+ timer=setInterval(()=>{tmp.t--;const e=$("tm");if(e)e.textContent=tmp.t;if(tmp.t<=0)ans(-1)},1000)}
+function ans(i){
+ clearInterval(timer);const q=Q5[tmp.q],ok=i===q[2];if(ok)tmp.pts++;
+ $("ch").querySelectorAll("button").forEach((b,k)=>{b.disabled=true;if(k===q[2])b.style.background="var(--ok)",b.style.color="#fff"});
+ $("fbk").innerHTML=`<div class="fb ${ok?'ok':'bad'}"><b>${ok?'ถูกต้อง':i<0?'หมดเวลา':'ยังไม่ถูก'}</b> — คำตอบที่ถูกคือ “${q[1][q[2]]}” ตามที่เรียนในบทเรียน</div><button class="btn gold" onclick="tmp.q++;m5()">ข้อต่อไป</button>`}
+
+function result(){
+ const t=total(),badge=t>=90?"🥇 ปรมาจารย์ซะกาต":t>=70?"🥈 นักบริหารร้านค้า":t>=50?"🥉 ผู้เรียนรู้":"🌱 เริ่มต้นใหม่";
+ shell(`<h2>ผลการเรียนรู้ ${S.name?'ของ '+S.name:''}</h2><div class="big">${t}/100</div><p>${badge}</p>`+M.map((m,i)=>`<div class="row"><span class="t">ภารกิจ ${i+1}: ${m}</span><b>${S.scores[i]===null?'ยังไม่ทำ':S.scores[i]+'/20'}</b></div>`).join("")+
+ `<button class="btn" onclick="csv()">ส่งออก CSV</button><button class="btn ghost" onclick="if(confirm('รีเซ็ตคะแนนทั้งหมด?')){S.scores=[null,null,null,null,null];save();go('home')}">รีเซ็ตภารกิจ</button><button class="btn ghost" onclick="go('home')">หน้าแรก</button>`)}
+function csv(){const r=["name,m1,m2,m3,m4,m5,total",[S.name,...S.scores.map(x=>x??""),total()].join(",")].join("\n");
+ const a=document.createElement("a");a.href="data:text/csv;charset=utf-8,\ufeff"+encodeURIComponent(r);a.download="zakat-lab-score.csv";a.click()}
+render();
+</script></body></html>
